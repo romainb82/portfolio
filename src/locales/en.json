@@ -1,6 +1,6 @@
 {
     "meta": {
-        "title": "Romain Bessede — Full-stack developer",
+        "title": "Romain Bessede, full-stack developer",
         "description": "Romain Bessede, full-stack developer based in Castres, France. Fast, accessible and maintainable websites and web apps built with Vue.js and PHP."
     },
     "nav": {
@@ -59,29 +59,29 @@
         "present": "Present",
         "items": {
             "webpremiere": {
-                "period": "Oct 2025 — Present",
+                "period": "Oct 2025 to present",
                 "role": "PrestaShop Developer",
-                "note": "Web agency — building and maintaining e-commerce stores (Bab'in)."
+                "note": "Web agency: building and maintaining e-commerce stores (Bab'in)."
             },
             "sopra": {
-                "period": "2023 — 2025",
+                "period": "2023 - 2025",
                 "role": "Apprentice Software Developer",
-                "note": "IT services — business applications in Java."
+                "note": "IT services: business applications in Java."
             },
             "mecachrome": {
-                "period": "2022 — 2023",
+                "period": "2022 - 2023",
                 "role": "Apprentice Software Developer",
-                "note": "Aerospace industry — internal tools in PHP and Symfony, batch processing."
+                "note": "Aerospace industry: internal tools in PHP and Symfony, batch processing."
             },
             "proapro": {
-                "period": "Jan — Feb 2022",
+                "period": "Jan - Feb 2022",
                 "role": "IT Intern",
-                "note": "Food distribution — PHP development."
+                "note": "Food distribution: PHP development."
             },
             "apem": {
-                "period": "Jun 2021 — Jul 2022",
+                "period": "Jun 2021 - Jul 2022",
                 "role": "IT Intern",
-                "note": "Electronics industry — support and Office 365 tooling."
+                "note": "Electronics industry: support and Office 365 tooling."
             }
         }
     },
@@ -142,7 +142,7 @@
     },
     "colophon": {
         "made": "Designed and built by Romain Bessede",
-        "stack": "Vue 3, TypeScript, GSAP, SCSS — hosted on Vercel",
+        "stack": "Vue 3, TypeScript, GSAP, SCSS, hosted on Vercel",
         "source": "Source code"
     },
     "lightbox": {

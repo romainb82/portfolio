@@ -1,6 +1,6 @@
 {
     "meta": {
-        "title": "Romain Bessede — Développeur full-stack",
+        "title": "Romain Bessede, développeur full-stack",
         "description": "Romain Bessede, développeur full-stack à Castres. Sites et applications web rapides, accessibles et maintenables, en Vue.js et PHP."
     },
     "nav": {
@@ -59,29 +59,29 @@
         "present": "Aujourd'hui",
         "items": {
             "webpremiere": {
-                "period": "Oct. 2025 — Aujourd'hui",
+                "period": "Oct. 2025 à aujourd'hui",
                 "role": "Développeur PrestaShop",
-                "note": "Agence web — développement et maintenance de boutiques e-commerce (Bab'in)."
+                "note": "Agence web : développement et maintenance de boutiques e-commerce (Bab'in)."
             },
             "sopra": {
-                "period": "2023 — 2025",
+                "period": "2023 - 2025",
                 "role": "Alternant développeur logiciel",
-                "note": "ESN — développement d'applications métier en Java."
+                "note": "ESN : développement d'applications métier en Java."
             },
             "mecachrome": {
-                "period": "2022 — 2023",
+                "period": "2022 - 2023",
                 "role": "Alternant développeur logiciel",
-                "note": "Industrie aéronautique — outils internes en PHP et Symfony, traitements batch."
+                "note": "Industrie aéronautique : outils internes en PHP et Symfony, traitements batch."
             },
             "proapro": {
-                "period": "Janv. — Févr. 2022",
+                "period": "Janv. - Févr. 2022",
                 "role": "Stagiaire informatique",
-                "note": "Distribution alimentaire — développement PHP."
+                "note": "Distribution alimentaire : développement PHP."
             },
             "apem": {
-                "period": "Juin 2021 — Juil. 2022",
+                "period": "Juin 2021 - Juil. 2022",
                 "role": "Stagiaire informatique",
-                "note": "Industrie électronique — support et outils Office 365."
+                "note": "Industrie électronique : support et outils Office 365."
             }
         }
     },
@@ -142,7 +142,7 @@
     },
     "colophon": {
         "made": "Conçu et développé par Romain Bessede",
-        "stack": "Vue 3, TypeScript, GSAP, SCSS — hébergé sur Vercel",
+        "stack": "Vue 3, TypeScript, GSAP, SCSS, hébergé sur Vercel",
         "source": "Code source"
     },
     "lightbox": {

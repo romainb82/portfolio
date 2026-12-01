@@ -29,7 +29,7 @@
         <div class="case-gallery">
             <button v-for="(img, i) in project.images" :key="img.src" type="button" class="case-shot"
                 :class="{ 'is-main': i === 0 }" :aria-label="t('lightbox.open', { label: img.label })" @click="openAt(i)">
-                <img :src="img.src" :alt="t(`projects.items.${project.id}.title`) + ' — ' + img.label" loading="lazy"
+                <img :src="img.src" :alt="t(`projects.items.${project.id}.title`) + ', ' + img.label" loading="lazy"
                     decoding="async">
                 <span class="shot-label mono" aria-hidden="true">{{ img.label }}</span>
             </button>
@@ -73,7 +73,7 @@ const lightboxOpen = ref(false)
 const lightboxIndex = ref(0)
 const lightboxImages = computed<LightboxImage[]>(() => props.project.images.map(img => ({
     src: img.src,
-    alt: `${t(`projects.items.${props.project.id}.title`)} — ${img.label}`,
+    alt: `${t(`projects.items.${props.project.id}.title`)}, ${img.label}`,
     label: img.label,
 })))
 const openAt = (i: number) => { lightboxIndex.value = i; lightboxOpen.value = true }
