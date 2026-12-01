@@ -1,10 +1,11 @@
 <template>
     <div class="loader">
-        <h1 class="name-container">
+        <p class="loader-name display" aria-label="Romain Bessede">
             <span v-for="(letter, index) in 'Romain'" :key="index" class="letter-wrapper">
                 <span class="letter">{{ letter }}</span>
             </span>
-        </h1>
+        </p>
+        <span class="loader-bar" aria-hidden="true"></span>
     </div>
 </template>
 
@@ -14,57 +15,43 @@ import gsap from "gsap";
 import router from "@/router";
 
 onMounted(async () => {
-    /* On attend la police (Instrument Serif) avant d'animer : sinon les lettres
-       sont mesurées avec la police de secours puis sautent / se chevauchent. */
     try { await document.fonts.ready } catch { /* navigateur sans Font Loading API */ }
 
     gsap.set(".letter", { visibility: "visible" });
-    gsap.from(".letter", {
-        y: "100%", 
-        duration: 1.2,
-        stagger: 0.1, 
-        ease: "power4.out", 
+    const tl = gsap.timeline({
         onComplete: () => {
-            gsap.to(".loader", {
-                duration: 0.6,
-                opacity: 0,
-                delay: 0.5,
-                pointerEvents: "none",
-                onComplete: () => {
-                    sessionStorage.setItem('loaderScreen', 'true');
-                    router.push({ name: 'HomePage' });
-                }
-            });
+            sessionStorage.setItem('loaderScreen', 'true');
+            router.push({ name: 'HomePage' });
         }
     });
+    tl.from(".letter", { y: "110%", duration: 1, stagger: 0.07, ease: "power4.out" })
+        .fromTo(".loader-bar", { scaleX: 0 }, { scaleX: 1, duration: 0.9, ease: "power2.inOut" }, "<0.2")
+        .to(".loader", { opacity: 0, duration: 0.5, delay: 0.2, pointerEvents: "none" });
 });
 </script>
 
 <style scoped lang="scss">
-
 .loader {
-    background: var(--paper);
+    background: var(--bg);
     position: fixed;
     inset: 0;
     display: flex;
-    justify-content: center;
+    flex-direction: column;
     align-items: center;
+    justify-content: center;
+    gap: 24px;
     z-index: 9999;
 }
 
-.name-container {
-    color: var(--ink);
-    font-family: 'Instrument Serif', serif;
-    font-style: italic;
+.loader-name {
+    color: var(--fg);
     font-size: clamp(3rem, 12vw, 8rem);
-    font-weight: 400;
-    letter-spacing: -0.02em;
+    font-weight: 700;
+    letter-spacing: -0.03em;
     line-height: 1;
     display: flex;
-    /* Le masque est sur le mot entier : les débords de l'italique ne sont
-       plus coupés lettre par lettre (ce qui donnait un effet de chevauchement). */
     overflow: hidden;
-    padding: 0.05em 0.15em 0.12em;
+    padding: 0.05em 0.1em 0.12em;
 }
 
 .letter-wrapper {
@@ -73,9 +60,15 @@ onMounted(async () => {
 
 .letter {
     display: inline-block;
-    /* invisible tant que la police n'est pas prête, GSAP l'affiche au démarrage */
     visibility: hidden;
-    transform: translateZ(0); 
     will-change: transform;
+}
+
+.loader-bar {
+    width: min(240px, 50vw);
+    height: 2px;
+    background: var(--accent);
+    transform-origin: left center;
+    transform: scaleX(0);
 }
 </style>

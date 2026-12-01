@@ -37,14 +37,14 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
     width: 48px;
     height: 48px;
     border-radius: 50%;
-    border: 1px solid var(--border);
-    background: var(--cream);
-    color: var(--ink);
+    border: 1px solid var(--line);
+    background: var(--fg);
+    color: var(--bg);
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    box-shadow: 0 1px 0 var(--border);
+    box-shadow: 0 1px 0 var(--line);
     transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
 
     .btt-icon {
@@ -55,11 +55,11 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
 
     &:hover,
     &:focus-visible {
-        background: var(--ink);
-        border-color: var(--ink);
-        color: var(--cream);
+        background: var(--bg);
+        border-color: var(--bg);
+        color: var(--fg);
         transform: translate(-2px, -2px);
-        box-shadow: 3px 3px 0 var(--terracotta);
+        box-shadow: 3px 3px 0 var(--accent);
 
         .btt-icon {
             transform: translateY(-2px);

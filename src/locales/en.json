@@ -1,156 +1,113 @@
 {
+    "meta": {
+        "title": "Romain Bessede — Full-stack developer",
+        "description": "Romain Bessede, full-stack developer based in Castres, France. Fast, accessible and maintainable websites and web apps built with Vue.js and PHP."
+    },
     "nav": {
         "about": "About",
+        "experience": "Experience",
         "projects": "Projects",
-        "contacts": "Contacts"
-    },
-    "lang": {
-        "fr": "FR",
-        "en": "EN"
-    },
-    "hero": {
-        "title": "Full-stack ",
-        "subtitle": "Developer",
-        "btn": "Projects",
-        "description": "My goal is to <b>write maintainable, clean code</b> as well as <b>understandable code</b>, so that development stays enjoyable.",
-        "issue": "— Issue 03 / 2026",
-        "kicker": "Portfolio",
-        "location": "Castres, FR",
-        "available": "Available for hire",
-        "line1a": "Full",
-        "line1b": "stack",
-        "line2": "Developer",
-        "signature": "// by Romain Bessede",
-        "quoteSign": "— Romain",
-        "explore": "/ Explore",
-        "ctaTitle": "Discover my recent projects",
-        "stats": {
-            "years": "Years of experience",
-            "tech": "Technologies mastered",
-            "projects": "Featured projects"
-        },
-        "socials": "/ Socials"
-    },
-    "carousel": {
-        "slide1": {
-            "title": "Goudronnage Occitanie",
-            "description": "Showcase website for a road paving company in Occitanie, built with Vue.js, Supabase and deployed on Render."
-        },
-        "slide2": {
-            "title": "Blog Maîtresse",
-            "description": "Educational blog for sharing teaching resources, built with Vue.js, Supabase and deployed on Vercel."
-        },
-        "slide3": {
-            "title": "Portfolio",
-            "description": "My personal portfolio built with Vue 3, TypeScript, animated with GSAP and styled in SCSS."
-        },
-        "btn": "View project"
-    },
-    "about": {
-        "section": "/About me …",
-        "intro": "Hello! I'm Romain, I'm a <b>full-stack developer.</b><br>More than <b>3 years </b> experience.",
-        "favorite": "Some of my <b>favorite technologies,</b><br><b>topics, or tools </b> that I worked with:",
-        "skills": {
-            "frontend": "Front-end",
-            "style": "Style",
-            "backend": "Back-end",
-            "devops": "DevOps"
-        },
-        "chapter": "/ Chapter 01 — About",
-        "titleA": "Hi,",
-        "titleB": "I'm Romain.",
-        "figLabel": "Fig. 01 —",
-        "caption": "Romain Bessede, in the middle of a coding session"
-    },
-    "work": {
-        "title": "Work",
-        "summaryTitle": "Work experience",
-        "summaryDuration": "3 years 9 months",
-        "experiences": [
-            {
-                "duration": "7 months",
-                "title": "PrestaShop Developer - Bab'in"
-            },
-            {
-                "duration": "2 years",
-                "title": "Apprentice Software Developer"
-            },
-            {
-                "duration": "1 year",
-                "title": "Apprentice Software Developer"
-            },
-            {
-                "duration": "1 month",
-                "title": "IT Intern"
-            },
-            {
-                "duration": "1 year 1 month",
-                "title": "IT Intern"
-            }
-        ],
-        "chapter": "/ Chapter 02 — Career",
-        "titleA": "My",
-        "titleB": "experience.",
-        "total": "Total",
-        "dates": [
-            "October 2025 - Present",
-            "2023 - 2025",
-            "2022 - 2023",
-            "January 10, 2022 - February 19, 2022",
-            "June 31, 2021 - July 2, 2022"
-        ]
-    },
-    "projects": {
-        "section": "… /Projects …",
-        "goudronnageOccitanie": {
-            "title": "Goudronnage Occitanie",
-            "description": "Showcase website for a <b>road paving company</b> based in Occitanie, France. Built with <b>Vue.js</b> and a <b>Supabase</b> backend to handle content and quote requests. The site is deployed on <b>Render</b> and presents the company's services, projects and contact details."
-        },
-        "blogMaitresse": {
-            "title": "Blog Maîtresse",
-            "description": "Blog dedicated to <b>sharing educational resources</b> by a school teacher. Built with <b>Vue.js</b> and <b>Supabase</b> for posts, media and authentication management. The site is deployed on <b>Vercel</b> for optimal performance."
-        },
-        "portfolio": {
-            "title": "Portfolio",
-            "description": "Personal portfolio built with <b>Vue 3</b> and <b>TypeScript</b>, animated with <b>GSAP</b> and styled in <b>SCSS</b>. A modern showcase for my journey, skills and projects."
-        },
-        "visit": "View project",
-        "chapter": "/ Chapter 03 — Work",
-        "titleA": "A selection of",
-        "titleB": "recent projects.",
-        "intro": "A showcase of my web development work, from <strong>Vue.js front-end</strong> to <strong>PHP/Node back-end</strong>."
-    },
-    "footer": {
-        "name": "Romain",
-        "role": "Full-stack developer",
-        "surname": "Bessede",
-        "contacts_title": "… /Contacts …",
-        "menu": {
-            "about": "About",
-            "projects": "Projects",
-            "contacts": "Contact"
-        },
-        "skill_card": {
-            "label": "Website",
-            "techno": [
-                "Handcrafted by me",
-                "Designed by Taisia",
-                "Powered by Vue.js"
-            ]
-        },
-        "label": "/ Contact",
-        "talk": "Let's talk.",
-        "rights": "© 2026 Romain Bessede — All rights reserved",
-        "made": "Made in Castres, handcrafted · Vue 3 + GSAP"
+        "skills": "Skills",
+        "contact": "Contact"
     },
     "ui": {
         "skip": "Skip to content",
         "backToTop": "Back to top",
-        "openMenu": "Open menu",
-        "closeMenu": "Close menu",
-        "lang": "Language",
         "mainNav": "Main navigation",
-        "title": "Romain Bessede — Full-stack developer"
+        "lang": "Language",
+        "theme": "Theme",
+        "themeLight": "Switch to light theme",
+        "themeDark": "Switch to dark theme",
+        "socials": "Socials",
+        "copy": "Copy email address",
+        "copied": "Address copied",
+        "open": "Open"
+    },
+    "sidebar": {
+        "name": "Romain Bessede",
+        "role": "Full-stack developer",
+        "hook": "I design and build fast, accessible and easy-to-maintain websites and web apps with Vue.js and PHP, for companies and independent professionals.",
+        "availability": "Available for freelance work or a full-time role",
+        "location": "Castres, France"
+    },
+    "about": {
+        "title": "About",
+        "p1": "Full-stack developer with over three years of experience, I currently work at Web Premiere in Castres, where I build and maintain PrestaShop stores for the agency's clients.",
+        "p2": "What I look for in a project: readable code that anyone can pick up, an interface that loads fast and works with a keyboard as well as a mouse, and technical choices that are explained rather than endured.",
+        "p3": "Trained through apprenticeships at Sopra Steria and Mecachrome, I worked with Java, PHP and Symfony before focusing on the Vue.js ecosystem on the front end and PHP on the back end.",
+        "photoCaption": "Romain Bessede"
+    },
+    "experience": {
+        "title": "Experience",
+        "total": "3 years and 9 months of experience",
+        "present": "Present",
+        "items": {
+            "webpremiere": { "period": "Oct 2025 — Present", "role": "PrestaShop Developer", "note": "Web agency — building and maintaining e-commerce stores (Bab'in)." },
+            "sopra": { "period": "2023 — 2025", "role": "Apprentice Software Developer", "note": "IT services — business applications in Java." },
+            "mecachrome": { "period": "2022 — 2023", "role": "Apprentice Software Developer", "note": "Aerospace industry — internal tools in PHP and Symfony, batch processing." },
+            "proapro": { "period": "Jan — Feb 2022", "role": "IT Intern", "note": "Food distribution — PHP development." },
+            "apem": { "period": "Jun 2021 — Jul 2022", "role": "IT Intern", "note": "Electronics industry — support and Office 365 tooling." }
+        }
+    },
+    "projects": {
+        "title": "Selected projects",
+        "intro": "Three shipped, live projects, presented with their context and the technical choices behind them.",
+        "labels": {
+            "context": "Context",
+            "work": "What I did",
+            "stack": "Stack",
+            "live": "Visit site",
+            "repo": "View code",
+            "gallery": "Screenshots"
+        },
+        "items": {
+            "goudronnage": {
+                "title": "Goudronnage Occitanie",
+                "category": "Showcase website",
+                "client": "Road paving company, Tarn-et-Garonne",
+                "summary": "Showcase website for a road paving and gravelling company in Occitanie: services, service area and online quote requests.",
+                "context": "The company needed a clear online presence, readable on mobile, that presents its services and lets individuals and businesses request a quote without picking up the phone.",
+                "work": "Design and development in Vue.js. Content and quote requests are managed in Supabase, so the client can update their information without a developer. Deployed and hosted on Render."
+            },
+            "blog": {
+                "title": "Blog Maîtresse",
+                "category": "Blog and resources",
+                "client": "Primary school teacher",
+                "summary": "Blog for sharing teaching resources: articles, documents and media, with an admin area.",
+                "context": "The author wanted to publish her resources and articles from a simple interface, without depending on a blogging platform, while keeping control of her content.",
+                "work": "Built with Vue.js and Supabase for articles, media storage and admin authentication. Continuous deployment on Vercel."
+            },
+            "portfolio": {
+                "title": "This portfolio",
+                "category": "Personal website",
+                "client": "Personal project",
+                "summary": "The site you are reading: designed and built from scratch, in two languages, with light and dark themes.",
+                "context": "Present my background and projects in a sober, fast and accessible way, showing the level of finish I aim for on client projects.",
+                "work": "Vue 3 and TypeScript, GSAP animations that respect motion preferences, FR/EN internationalisation, keyboard navigation, custom lightbox. Continuous deployment on Vercel on every commit."
+            }
+        }
+    },
+    "skills": {
+        "title": "Skills",
+        "intro": "The technologies I actually use on the projects above and day to day.",
+        "groups": {
+            "frontend": "Front-end",
+            "backend": "Back-end",
+            "data": "Data",
+            "ecommerce": "E-commerce",
+            "devops": "Tooling and deployment"
+        }
+    },
+    "contact": {
+        "title": "Contact",
+        "lead": "A project, a freelance mission or a role? Write to me, I reply within 48 hours.",
+        "cta": "Email me",
+        "elsewhere": "Elsewhere"
+    },
+    "colophon": {
+        "made": "Designed and built by Romain Bessede",
+        "stack": "Vue 3, TypeScript, GSAP, SCSS — hosted on Vercel",
+        "source": "Source code"
     },
     "lightbox": {
         "open": "Enlarge: {label}",
@@ -158,10 +115,5 @@
         "prev": "Previous image",
         "next": "Next image",
         "goTo": "View image {n}"
-    },
-    "carouselNav": {
-        "prev": "Previous project",
-        "next": "Next project",
-        "goTo": "Go to project {n}"
     }
 }

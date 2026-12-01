@@ -175,10 +175,14 @@ onUnmounted(() => {
     position: fixed;
     inset: 0;
     z-index: 2000;
-    background: rgba(26, 26, 26, 0.94);
+    /* Toujours sombre, quel que soit le thème : on fixe les tokens localement */
+    --bg: #0B0D10;
+    --fg: #E8E6E0;
+    --line: rgba(232, 230, 224, 0.14);
+    background: rgba(11, 13, 16, 0.94);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
-    color: var(--cream);
+    color: var(--fg);
     display: grid;
     grid-template-rows: auto 1fr auto;
     grid-template-columns: 72px 1fr 72px;
@@ -220,7 +224,7 @@ onUnmounted(() => {
     .lb-counter {
         font-size: 12px;
         letter-spacing: 0.12em;
-        color: var(--terracotta-light);
+        color: var(--accent);
         font-weight: 500;
     }
 
@@ -244,7 +248,7 @@ onUnmounted(() => {
     align-items: center;
     justify-content: center;
     gap: 8px;
-    color: var(--cream);
+    color: var(--fg);
     background: rgba(250, 248, 242, 0.06);
     border: 1px solid rgba(250, 248, 242, 0.18);
     border-radius: 999px;
@@ -258,15 +262,15 @@ onUnmounted(() => {
 
     &:hover,
     &:focus-visible {
-        background: var(--cream);
-        border-color: var(--cream);
-        color: var(--ink);
+        background: var(--fg);
+        border-color: var(--fg);
+        color: var(--bg);
         transform: translate(-2px, -2px);
-        box-shadow: 3px 3px 0 var(--terracotta);
+        box-shadow: 3px 3px 0 var(--accent);
     }
 
     &:focus-visible {
-        outline: 2px solid var(--terracotta);
+        outline: 2px solid var(--accent);
         outline-offset: 3px;
     }
 }
@@ -329,8 +333,8 @@ onUnmounted(() => {
     max-height: 100%;
     border: 1px solid rgba(250, 248, 242, 0.2);
     border-radius: 6px;
-    background: var(--ink);
-    box-shadow: 8px 8px 0 var(--terracotta);
+    background: var(--bg);
+    box-shadow: 8px 8px 0 var(--accent);
     overflow: hidden;
     display: flex;
 
@@ -351,7 +355,7 @@ onUnmounted(() => {
     }
 
     @media screen and (max-width: 768px) {
-        box-shadow: 5px 5px 0 var(--terracotta);
+        box-shadow: 5px 5px 0 var(--accent);
     }
 }
 
@@ -399,7 +403,7 @@ onUnmounted(() => {
     opacity: 0.55;
     cursor: pointer;
     padding: 0;
-    background: var(--ink);
+    background: var(--bg);
     transition: opacity 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
 
     img {
@@ -417,8 +421,8 @@ onUnmounted(() => {
 
     &.is-active {
         opacity: 1;
-        border-color: var(--terracotta);
-        box-shadow: 0 0 0 1px var(--terracotta);
+        border-color: var(--accent);
+        box-shadow: 0 0 0 1px var(--accent);
     }
 }
 

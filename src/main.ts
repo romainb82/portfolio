@@ -12,10 +12,11 @@ if (prefersReducedMotion()) {
     gsap.globalTimeline.timeScale(100)
 }
 
-/* L'attribut lang du document suit la langue choisie (lecteurs d'écran, césure, SEO) */
+/* lang, titre et description du document suivent la langue choisie */
 watch(i18n.global.locale, (lang) => {
     document.documentElement.lang = lang
-    document.title = i18n.global.t('ui.title')
+    document.title = i18n.global.t('meta.title')
+    document.querySelector('meta[name="description"]')?.setAttribute('content', i18n.global.t('meta.description'))
 }, { immediate: true })
 
 const app = createApp(App);
