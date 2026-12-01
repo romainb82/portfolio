@@ -3,7 +3,7 @@ import { Github, Linkedin, Mail, Instagram, type LucideIcon } from 'lucide-vue-n
 /* Données neutres (liens, dates, technologies). Les textes sont dans src/locales. */
 
 export const SITE_URL = 'https://portfolio-romain-bessede.vercel.app'
-export const EMAIL = 'romain@web-premiere.fr'
+export const EMAIL = 'romain.bessede@gmail.com'
 
 export interface SocialLink {
     id: string
