@@ -1,5 +1,5 @@
 <template>
-    <article class="case" :id="'project-' + project.id">
+    <article class="case" :id="'project-' + project.id" :data-index="index">
         <header class="case-head">
             <span class="case-index mono">{{ index }}</span>
             <div class="case-titles">
@@ -81,15 +81,38 @@ const openAt = (i: number) => { lightboxIndex.value = i; lightboxOpen.value = tr
 
 <style scoped lang="scss">
 .case {
+    position: relative;
     display: flex;
     flex-direction: column;
     gap: 24px;
-    padding-top: 40px;
-    border-top: 1px solid var(--line);
+    padding: clamp(20px, 3vw, 32px);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--bg-card);
+    overflow: hidden;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
 
-    &:first-child {
-        border-top: none;
-        padding-top: 0;
+    /* Numéro en filigrane */
+    &::before {
+        content: attr(data-index);
+        position: absolute;
+        bottom: -0.18em;
+        right: 0.04em;
+        font-family: var(--font-display);
+        font-variation-settings: 'opsz' 96;
+        font-size: clamp(96px, 14vw, 180px);
+        font-weight: 800;
+        line-height: 1;
+        letter-spacing: -0.05em;
+        color: var(--fg);
+        opacity: 0.045;
+        pointer-events: none;
+        user-select: none;
+    }
+
+    &:hover {
+        border-color: var(--line-strong);
+        box-shadow: var(--shadow);
     }
 }
 

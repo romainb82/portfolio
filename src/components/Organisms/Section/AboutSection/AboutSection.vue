@@ -1,5 +1,12 @@
 <template>
     <section id="about" class="about" ref="root">
+        <p class="about-statement display">{{ t('about.statement') }}</p>
+        <ul class="principles">
+            <li v-for="k in ['fast', 'accessible', 'maintainable']" :key="k" class="principle">
+                <span class="principle-title">{{ t(`about.principles.${k}.title`) }}</span>
+                <span class="principle-text">{{ t(`about.principles.${k}.text`) }}</span>
+            </li>
+        </ul>
         <SectionHead index="01" :title="t('about.title')" />
         <div class="about-grid">
             <div class="about-text">
@@ -22,10 +29,75 @@ import { useReveal } from '@/composables/useReveal'
 
 const { t } = useI18n()
 const root = ref<HTMLElement | null>(null)
-useReveal(root, '.section-head, .about-text > *, .about-photo')
+useReveal(root, '.about-statement, .principle, .section-head, .about-text > *, .about-photo')
 </script>
 
 <style scoped lang="scss">
+.about {
+    display: flex;
+    flex-direction: column;
+}
+
+.about-statement {
+    font-size: clamp(30px, 3.6vw, 46px);
+    font-weight: 700;
+    max-width: 20ch;
+    margin-bottom: 36px;
+
+    :deep(em) {
+        font-style: normal;
+        color: var(--accent-text);
+    }
+}
+
+.principles {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-bottom: var(--section-gap);
+
+    @media (min-width: 640px) {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.principle {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 18px 18px 20px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--bg-card);
+    transition: border-color 0.25s ease, transform 0.3s var(--ease);
+
+    &::before {
+        content: '';
+        width: 28px;
+        height: 2px;
+        background: var(--accent);
+        margin-bottom: 8px;
+    }
+
+    .principle-title {
+        font-family: var(--font-display);
+        font-variation-settings: 'opsz' 32;
+        font-size: 18px;
+        font-weight: 600;
+    }
+
+    .principle-text {
+        color: var(--fg-muted);
+        font-size: 14px;
+        line-height: 1.55;
+    }
+
+    &:hover {
+        border-color: var(--line-strong);
+        transform: translateY(-2px);
+    }
+}
+
 .about-grid {
     display: grid;
     grid-template-columns: 1fr;

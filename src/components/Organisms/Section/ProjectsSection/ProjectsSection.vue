@@ -32,6 +32,6 @@ useReveal(root, '.section-head, .projects-intro, .case')
 .projects-list {
     display: flex;
     flex-direction: column;
-    gap: 56px;
+    gap: 28px;
 }
 </style>

@@ -28,25 +28,61 @@
         "role": "Développeur full-stack",
         "hook": "Je conçois et développe des sites et des applications web rapides, accessibles et faciles à maintenir, en Vue.js et PHP, pour des entreprises et des indépendants.",
         "availability": "Disponible pour une mission ou un poste",
-        "location": "Castres, France"
+        "location": "Castres, France",
+        "localTime": "heure locale"
     },
     "about": {
         "title": "À propos",
         "p1": "Développeur full-stack depuis plus de trois ans, je travaille aujourd'hui chez Web Premiere à Castres, où je développe et maintiens des boutiques PrestaShop pour les clients de l'agence.",
         "p2": "Ce que je cherche dans un projet : un code lisible que n'importe qui peut reprendre, une interface qui se charge vite et qui fonctionne au clavier comme à la souris, et des choix techniques expliqués plutôt que subis.",
         "p3": "Formé en alternance chez Sopra Steria et Mecachrome, j'ai touché au Java, au PHP et à Symfony avant de me concentrer sur l'écosystème Vue.js côté front et PHP côté back.",
-        "photoCaption": "Romain Bessede"
+        "photoCaption": "Romain Bessede",
+        "statement": "Des sites rapides, accessibles et faits pour durer.",
+        "principles": {
+            "fast": {
+                "title": "Rapide",
+                "text": "Core Web Vitals au vert, images optimisées, pas de dépendance inutile."
+            },
+            "accessible": {
+                "title": "Accessible",
+                "text": "Navigation au clavier, contrastes vérifiés, lecteurs d'écran pris en compte."
+            },
+            "maintainable": {
+                "title": "Maintenable",
+                "text": "Code lisible, typé et documenté, que n'importe qui peut reprendre demain."
+            }
+        }
     },
     "experience": {
         "title": "Expérience",
         "total": "3 ans et 9 mois d'expérience",
         "present": "Aujourd'hui",
         "items": {
-            "webpremiere": { "period": "Oct. 2025 — Aujourd'hui", "role": "Développeur PrestaShop", "note": "Agence web — développement et maintenance de boutiques e-commerce (Bab'in)." },
-            "sopra": { "period": "2023 — 2025", "role": "Alternant développeur logiciel", "note": "ESN — développement d'applications métier en Java." },
-            "mecachrome": { "period": "2022 — 2023", "role": "Alternant développeur logiciel", "note": "Industrie aéronautique — outils internes en PHP et Symfony, traitements batch." },
-            "proapro": { "period": "Janv. — Févr. 2022", "role": "Stagiaire informatique", "note": "Distribution alimentaire — développement PHP." },
-            "apem": { "period": "Juin 2021 — Juil. 2022", "role": "Stagiaire informatique", "note": "Industrie électronique — support et outils Office 365." }
+            "webpremiere": {
+                "period": "Oct. 2025 — Aujourd'hui",
+                "role": "Développeur PrestaShop",
+                "note": "Agence web — développement et maintenance de boutiques e-commerce (Bab'in)."
+            },
+            "sopra": {
+                "period": "2023 — 2025",
+                "role": "Alternant développeur logiciel",
+                "note": "ESN — développement d'applications métier en Java."
+            },
+            "mecachrome": {
+                "period": "2022 — 2023",
+                "role": "Alternant développeur logiciel",
+                "note": "Industrie aéronautique — outils internes en PHP et Symfony, traitements batch."
+            },
+            "proapro": {
+                "period": "Janv. — Févr. 2022",
+                "role": "Stagiaire informatique",
+                "note": "Distribution alimentaire — développement PHP."
+            },
+            "apem": {
+                "period": "Juin 2021 — Juil. 2022",
+                "role": "Stagiaire informatique",
+                "note": "Industrie électronique — support et outils Office 365."
+            }
         }
     },
     "projects": {

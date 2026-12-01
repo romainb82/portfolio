@@ -1,5 +1,6 @@
 <template>
     <a class="skip-link" href="#main" @click.prevent="focusMain">{{ $t('ui.skip') }}</a>
+    <div class="ambient" aria-hidden="true"></div>
     <div class="spotlight" aria-hidden="true"></div>
 
     <div class="shell" id="top">

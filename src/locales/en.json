@@ -28,25 +28,61 @@
         "role": "Full-stack developer",
         "hook": "I design and build fast, accessible and easy-to-maintain websites and web apps with Vue.js and PHP, for companies and independent professionals.",
         "availability": "Available for freelance work or a full-time role",
-        "location": "Castres, France"
+        "location": "Castres, France",
+        "localTime": "local time"
     },
     "about": {
         "title": "About",
         "p1": "Full-stack developer with over three years of experience, I currently work at Web Premiere in Castres, where I build and maintain PrestaShop stores for the agency's clients.",
         "p2": "What I look for in a project: readable code that anyone can pick up, an interface that loads fast and works with a keyboard as well as a mouse, and technical choices that are explained rather than endured.",
         "p3": "Trained through apprenticeships at Sopra Steria and Mecachrome, I worked with Java, PHP and Symfony before focusing on the Vue.js ecosystem on the front end and PHP on the back end.",
-        "photoCaption": "Romain Bessede"
+        "photoCaption": "Romain Bessede",
+        "statement": "Fast, accessible websites built to last.",
+        "principles": {
+            "fast": {
+                "title": "Fast",
+                "text": "Green Core Web Vitals, optimised images, no unnecessary dependencies."
+            },
+            "accessible": {
+                "title": "Accessible",
+                "text": "Keyboard navigation, checked contrasts, screen readers taken into account."
+            },
+            "maintainable": {
+                "title": "Maintainable",
+                "text": "Readable, typed and documented code that anyone can pick up tomorrow."
+            }
+        }
     },
     "experience": {
         "title": "Experience",
         "total": "3 years and 9 months of experience",
         "present": "Present",
         "items": {
-            "webpremiere": { "period": "Oct 2025 — Present", "role": "PrestaShop Developer", "note": "Web agency — building and maintaining e-commerce stores (Bab'in)." },
-            "sopra": { "period": "2023 — 2025", "role": "Apprentice Software Developer", "note": "IT services — business applications in Java." },
-            "mecachrome": { "period": "2022 — 2023", "role": "Apprentice Software Developer", "note": "Aerospace industry — internal tools in PHP and Symfony, batch processing." },
-            "proapro": { "period": "Jan — Feb 2022", "role": "IT Intern", "note": "Food distribution — PHP development." },
-            "apem": { "period": "Jun 2021 — Jul 2022", "role": "IT Intern", "note": "Electronics industry — support and Office 365 tooling." }
+            "webpremiere": {
+                "period": "Oct 2025 — Present",
+                "role": "PrestaShop Developer",
+                "note": "Web agency — building and maintaining e-commerce stores (Bab'in)."
+            },
+            "sopra": {
+                "period": "2023 — 2025",
+                "role": "Apprentice Software Developer",
+                "note": "IT services — business applications in Java."
+            },
+            "mecachrome": {
+                "period": "2022 — 2023",
+                "role": "Apprentice Software Developer",
+                "note": "Aerospace industry — internal tools in PHP and Symfony, batch processing."
+            },
+            "proapro": {
+                "period": "Jan — Feb 2022",
+                "role": "IT Intern",
+                "note": "Food distribution — PHP development."
+            },
+            "apem": {
+                "period": "Jun 2021 — Jul 2022",
+                "role": "IT Intern",
+                "note": "Electronics industry — support and Office 365 tooling."
+            }
         }
     },
     "projects": {

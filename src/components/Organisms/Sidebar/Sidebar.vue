@@ -8,9 +8,14 @@
             <a class="availability" href="#contact" @click.prevent="go('contact')">
                 <span class="dot" aria-hidden="true"></span>
                 <span>{{ t('sidebar.availability') }}</span>
-                <span class="sep" aria-hidden="true">·</span>
-                <span class="muted">{{ t('sidebar.location') }}</span>
             </a>
+            <p class="sidebar-meta mono">
+                <span>{{ t('sidebar.location') }}</span>
+                <span class="sep" aria-hidden="true">·</span>
+                <time :datetime="isoTime">{{ localTime }}</time>
+                <span class="sep" aria-hidden="true">·</span>
+                <span>{{ t('sidebar.localTime') }}</span>
+            </p>
 
             <nav class="sidebar-nav" :aria-label="t('ui.mainNav')">
                 <ul>
@@ -36,7 +41,7 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted, ref } from 'vue'
+import { onMounted, onUnmounted, ref } from 'vue'
 import gsap from 'gsap'
 import { useI18n } from 'vue-i18n'
 import SocialLinks from '@/components/Atoms/SocialLinks/SocialLinks.vue'
@@ -56,15 +61,28 @@ const items = [
 const { active } = useScrollSpy(items.map(i => i.id))
 const root = ref<HTMLElement | null>(null)
 
+/* Heure locale à Castres, mise à jour chaque minute (clin d'œil « je suis là, maintenant ») */
+const localTime = ref('')
+const isoTime = ref('')
+let clock: ReturnType<typeof setInterval> | null = null
+const tick = () => {
+    const now = new Date()
+    localTime.value = new Intl.DateTimeFormat('fr-FR', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Paris' }).format(now)
+    isoTime.value = now.toISOString()
+}
+
 const go = (id: string) => scrollToSection(id)
 const toTop = () => window.scrollTo({ top: 0, behavior: 'smooth' })
 
 onMounted(() => {
+    tick()
+    clock = setInterval(tick, 30_000)
     if (!root.value) return
     gsap.from(root.value.querySelectorAll('.sidebar-top > *, .sidebar-bottom'), {
         y: 18, opacity: 0, duration: 0.8, stagger: 0.08, ease: 'power3.out', clearProps: 'all'
     })
 })
+onUnmounted(() => { if (clock) clearInterval(clock) })
 </script>
 
 <style scoped lang="scss">
@@ -122,9 +140,11 @@ onMounted(() => {
     width: fit-content;
     max-width: 100%;
     padding: 8px 14px 8px 10px;
-    border: 1px solid var(--line);
+    border: 1px solid var(--accent-soft);
+    background: var(--accent-soft);
     border-radius: 999px;
     font-size: 13px;
+    font-weight: 500;
     color: var(--fg);
     transition: border-color 0.25s ease, background 0.25s ease;
 
@@ -143,8 +163,20 @@ onMounted(() => {
 
     &:hover,
     &:focus-visible {
-        border-color: var(--line-strong);
-        background: var(--bg-hover);
+        border-color: var(--accent);
+    }
+}
+
+.sidebar-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    color: var(--fg-faint);
+    font-size: 11px;
+
+    time {
+        color: var(--fg-muted);
+        font-variant-numeric: tabular-nums;
     }
 }
 

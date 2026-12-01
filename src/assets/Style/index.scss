@@ -4,38 +4,42 @@
 :root,
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --bg: #0B0D10;
-  --bg-elev: #13161B;
-  --bg-hover: rgba(230, 228, 222, 0.04);
-  --fg: #E8E6E0;
-  --fg-muted: #9BA1AA;
-  --fg-faint: #6B7079;
-  --line: rgba(232, 230, 224, 0.1);
-  --line-strong: rgba(232, 230, 224, 0.22);
-  --accent: #C6F55A;
-  --accent-text: #C6F55A;
-  --accent-ink: #0B0D10;
-  --accent-soft: rgba(198, 245, 90, 0.12);
-  --spot: rgba(198, 245, 90, 0.07);
-  --shadow: 0 24px 60px -30px rgba(0, 0, 0, 0.8);
+  --bg: #0F0E0C;
+  --bg-elev: #171512;
+  --bg-card: rgba(255, 250, 240, 0.025);
+  --bg-hover: rgba(255, 250, 240, 0.045);
+  --fg: #F1ECE2;
+  --fg-muted: #A8A196;
+  --fg-faint: #6F6A62;
+  --line: rgba(241, 236, 226, 0.1);
+  --line-strong: rgba(241, 236, 226, 0.24);
+  --accent: #FF6A45;
+  --accent-text: #FF8A6A;
+  --accent-ink: #1A0E09;
+  --accent-soft: rgba(255, 106, 69, 0.14);
+  --spot: rgba(255, 106, 69, 0.08);
+  --glow: rgba(255, 106, 69, 0.22);
+  --shadow: 0 24px 60px -30px rgba(0, 0, 0, 0.85);
 }
 
 :root[data-theme='light'] {
   color-scheme: light;
-  --bg: #F6F5F1;
-  --bg-elev: #FFFFFF;
-  --bg-hover: rgba(21, 23, 27, 0.035);
-  --fg: #15171B;
-  --fg-muted: #5A5F67;
-  --fg-faint: #8B9099;
-  --line: rgba(21, 23, 27, 0.1);
-  --line-strong: rgba(21, 23, 27, 0.25);
-  --accent: #A9E33A;
-  --accent-text: #3E7A0F;
-  --accent-ink: #15171B;
-  --accent-soft: rgba(62, 122, 15, 0.1);
-  --spot: rgba(62, 122, 15, 0.06);
-  --shadow: 0 24px 60px -30px rgba(21, 23, 27, 0.35);
+  --bg: #F6F2EA;
+  --bg-elev: #FFFDF8;
+  --bg-card: rgba(255, 253, 248, 0.7);
+  --bg-hover: rgba(26, 20, 16, 0.04);
+  --fg: #1C1815;
+  --fg-muted: #635C54;
+  --fg-faint: #948C82;
+  --line: rgba(28, 24, 21, 0.1);
+  --line-strong: rgba(28, 24, 21, 0.26);
+  --accent: #E0522F;
+  --accent-text: #BE4123;
+  --accent-ink: #FFF7F2;
+  --accent-soft: rgba(224, 82, 47, 0.1);
+  --spot: rgba(224, 82, 47, 0.07);
+  --glow: rgba(224, 82, 47, 0.16);
+  --shadow: 0 24px 60px -30px rgba(28, 24, 21, 0.35);
 }
 
 :root {
@@ -221,11 +225,11 @@ section[id] {
 
   .section-title {
     font-family: var(--font-display);
-    font-variation-settings: 'opsz' 48;
-    font-size: clamp(26px, 3vw, 34px);
-    font-weight: 600;
-    letter-spacing: -0.02em;
-    line-height: 1.1;
+    font-variation-settings: 'opsz' 64;
+    font-size: clamp(30px, 3.4vw, 42px);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.05;
   }
 
   &::after {
@@ -256,6 +260,36 @@ section[id] {
   &:focus-visible {
     transform: translateY(0);
     opacity: 1;
+  }
+}
+
+/* ── Ambiance : lueur fixe derrière la colonne de gauche + grain papier ── */
+.ambient {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: -20vh;
+    left: -10vw;
+    width: 60vw;
+    height: 70vh;
+    background: radial-gradient(closest-side, var(--glow), transparent 75%);
+    filter: blur(40px);
+    opacity: 0.9;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0.06;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 }
 
