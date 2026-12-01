@@ -1,98 +1,315 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
 /* ──────────────────────────────────────────────
-   EDITORIAL CODE — Design tokens
+   DESIGN TOKENS : thème clair par défaut, sombre en option
    ────────────────────────────────────────────── */
-:root {
-  --paper: #F2EFE6;
-  --cream: #FAF8F2;
-  --ink: #1A1A1A;
-  --graphite: #5C5852;
-  --border: #D4CFC1;
-  --border-strong: #2A2A2A;
-  --terracotta: #C8553D;
-  --terracotta-light: #E07A5F;
-  --navy: #1A365D;
-  --forest: #0F766E;
-  --amber: #D97706;
+:root,
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #F7F8FB;
+  --bg-elev: #FFFFFF;
+  --bg-card: rgba(255, 255, 255, 0.75);
+  --bg-hover: rgba(14, 17, 24, 0.04);
+  --fg: #0E1118;
+  --fg-muted: #5B6472;
+  --fg-faint: #8E97A6;
+  --line: rgba(14, 17, 24, 0.09);
+  --line-strong: rgba(14, 17, 24, 0.24);
+  --accent: #2F5BFF;
+  --accent-text: #1F47E6;
+  --accent-ink: #FFFFFF;
+  --accent-soft: rgba(47, 91, 255, 0.1);
+  --spot: rgba(47, 91, 255, 0.07);
+  --glow: rgba(47, 91, 255, 0.16);
+  --grid: rgba(14, 17, 24, 0.09);
+  --shadow: 0 24px 60px -30px rgba(14, 17, 24, 0.35);
 }
 
-/* Reset */
-* {
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0A0E1A;
+  --bg-elev: #111729;
+  --bg-card: rgba(255, 255, 255, 0.03);
+  --bg-hover: rgba(230, 233, 242, 0.05);
+  --fg: #E8ECF6;
+  --fg-muted: #9AA3B8;
+  --fg-faint: #656E82;
+  --line: rgba(232, 236, 246, 0.1);
+  --line-strong: rgba(232, 236, 246, 0.24);
+  --accent: #6C8CFF;
+  --accent-text: #8FA8FF;
+  --accent-ink: #0A0E1A;
+  --accent-soft: rgba(108, 140, 255, 0.14);
+  --spot: rgba(108, 140, 255, 0.08);
+  --glow: rgba(108, 140, 255, 0.2);
+  --grid: rgba(232, 236, 246, 0.07);
+  --shadow: 0 24px 60px -30px rgba(0, 0, 0, 0.85);
+}
+
+:root {
+  --font-display: 'Bricolage Grotesque', 'Inter', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --gutter: clamp(20px, 5vw, 96px);
+  --section-gap: clamp(72px, 12vh, 128px);
+  --radius: 10px;
+  --radius-sm: 6px;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* ── Reset ── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
   margin: 0;
   padding: 0;
-  box-sizing: border-box;
 }
 
 html {
   scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: var(--paper);
-  color: var(--ink);
-  /* clip (et non hidden) : coupe tout débordement horizontal sans créer de
-     conteneur de scroll, ce qui garde le header sticky fonctionnel */
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
   overflow-x: clip;
+  min-height: 100vh;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
-  font-family: 'Open Sans', sans-serif;
+  transition: background 0.35s ease, color 0.35s ease;
+}
+
+/* Pendant un changement de thème, tout glisse d'une palette à l'autre */
+html.theme-transition,
+html.theme-transition *,
+html.theme-transition *::before,
+html.theme-transition *::after {
+  transition: background-color 0.45s ease, border-color 0.45s ease, color 0.45s ease, fill 0.45s ease, box-shadow 0.45s ease !important;
+}
+
+img,
+picture,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:active,
+a[role='button']:active {
+  transform: scale(0.97);
+  transition-duration: 0.08s;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+/* ── Ancres sous rien : pas de header fixe, mais un peu d'air ── */
+section[id] {
+  scroll-margin-top: 48px;
+}
+
+/* ── Typo utilitaires ── */
+.display {
+  font-family: var(--font-display);
+  font-variation-settings: 'opsz' 96;
+  letter-spacing: -0.02em;
+  line-height: 1.02;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.muted {
+  color: var(--fg-muted);
+}
+
+/* ── Liens texte avec soulignement qui glisse ── */
+.link {
   position: relative;
-  min-height: 100vh;
-}
+  color: var(--fg);
+  font-weight: 500;
+  background-image: linear-gradient(currentColor, currentColor), linear-gradient(var(--line-strong), var(--line-strong));
+  background-size: 0% 1px, 100% 1px;
+  background-position: 0 100%, 0 100%;
+  background-repeat: no-repeat;
+  transition: color 0.25s ease, background-size 0.4s var(--ease);
 
-/* Paper grain — texture subtile pour donner l'effet papier */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  opacity: 0.035;
-  mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
-/* Discrete decorative line gradient en haut */
-body::after {
-  content: '';
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 4px;
-  z-index: 100;
-  background: linear-gradient(90deg, var(--terracotta) 0%, var(--amber) 33%, var(--forest) 66%, var(--navy) 100%);
-}
-
-#app {
-  position: relative;
-  z-index: 1;
-}
-
-/* Les ancres (#about, #project, #contacts) s'arrêtent sous le header sticky, pas derrière */
-section[id],
-#contacts {
-  scroll-margin-top: 112px;
-
-  @media screen and (max-width: 768px) {
-    scroll-margin-top: 90px;
+  &:hover,
+  &:focus-visible {
+    color: var(--accent-text);
+    background-size: 100% 1px, 100% 1px;
   }
 }
 
-/* Lien d'évitement clavier : visible uniquement au focus */
+.link-arrow {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 500;
+  color: var(--fg);
+  transition: color 0.25s ease;
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 20px;
+    bottom: -3px;
+    height: 1px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s var(--ease);
+  }
+
+  svg {
+    width: 14px;
+    height: 14px;
+    transition: transform 0.3s var(--ease);
+  }
+
+  &:hover,
+  &:focus-visible {
+    color: var(--accent-text);
+
+    &::after {
+      transform: scaleX(1);
+    }
+
+    svg {
+      transform: translate(3px, -3px);
+    }
+  }
+}
+
+/* ── Étiquettes technologies ── */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 11px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  color: var(--accent-text);
+  background: var(--accent-soft);
+  border: 1px solid transparent;
+  white-space: nowrap;
+  transition: transform 0.25s var(--ease), border-color 0.25s ease, background 0.25s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent);
+  }
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ── En-tête de section ── */
+.section-head {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 36px;
+
+  .section-index {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    color: var(--accent-text);
+  }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-variation-settings: 'opsz' 64;
+    font-size: clamp(30px, 3.4vw, 42px);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.05;
+  }
+
+  &::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--accent) 0 24px, var(--line) 24px);
+    transform: translateY(-6px) scaleX(0);
+    transform-origin: left;
+    transition: transform 1s var(--ease) 0.25s;
+  }
+
+  .is-revealed &::after {
+    transform: translateY(-6px) scaleX(1);
+  }
+}
+
+/* ── Petites animations réutilisables ── */
+@keyframes icon-in {
+  from { opacity: 0; transform: rotate(-90deg) scale(0.6); }
+  to { opacity: 1; transform: rotate(0) scale(1); }
+}
+
+@keyframes sheen {
+  from { transform: translateX(-130%) skewX(-18deg); }
+  to { transform: translateX(230%) skewX(-18deg); }
+}
+
+/* ── Lien d'évitement ── */
 .skip-link {
   position: fixed;
   top: 12px;
   left: 12px;
   z-index: 300;
   padding: 10px 16px;
-  background: var(--ink);
-  color: var(--cream);
-  font-family: 'Fira Code', monospace;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-family: var(--font-mono);
   font-size: 12px;
   border-radius: 999px;
   transform: translateY(-200%);
@@ -102,148 +319,78 @@ section[id],
   &:focus-visible {
     transform: translateY(0);
     opacity: 1;
-    outline: 2px solid var(--terracotta);
-    outline-offset: 3px;
   }
 }
 
-/* Barre de progression de lecture (sous la ligne dégradée) */
-.scroll-progress {
+/* ── Ambiance : lueur fixe derrière la colonne de gauche + grain papier ── */
+.ambient {
   position: fixed;
-  top: 4px;
-  left: 0;
-  height: 2px;
-  width: 100%;
-  z-index: 101;
-  background: var(--ink);
-  transform-origin: left center;
-  transform: scaleX(var(--scroll-progress, 0));
+  inset: 0;
+  z-index: 0;
   pointer-events: none;
-}
-
-::selection {
-  background-color: var(--terracotta);
-  color: var(--cream);
-}
-
-/* Buttons reset */
-button {
-  background: none;
-  border: none;
-  font: inherit;
-  color: inherit;
-  cursor: pointer;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-:focus {
-  outline: none;
-}
-
-:focus-visible {
-  outline: 2px solid var(--terracotta);
-  outline-offset: 3px;
-  border-radius: 2px;
-}
-
-/* ──────────────────────────────────────────────
-   EDITORIAL CARD — base réutilisable
-   ────────────────────────────────────────────── */
-.editorial-card {
-  position: relative;
-  background: var(--cream);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 28px;
-  transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
-  box-shadow: 0 1px 0 var(--border);
-
-  &:hover {
-    border-color: var(--ink);
-    box-shadow: 4px 4px 0 var(--ink);
-    transform: translate(-2px, -2px);
-  }
-}
-
-.editorial-card--soft {
-  &:hover {
-    border-color: var(--terracotta);
-    box-shadow: 4px 4px 0 var(--terracotta);
-  }
-}
-
-.editorial-card--flat {
-  &:hover {
-    transform: none;
-    box-shadow: 0 1px 0 var(--border);
-    border-color: var(--ink);
-  }
-}
-
-/* Typography utilities */
-.serif {
-  font-family: 'Instrument Serif', 'Times New Roman', serif;
-  font-weight: 400;
-  letter-spacing: -0.01em;
-}
-
-.mono {
-  font-family: 'Fira Code', monospace;
-  font-feature-settings: "ss02" on, "calt" on;
-}
-
-/* Code-style decorative marker (utilisé devant les titres de section) */
-.code-marker {
-  font-family: 'Fira Code', monospace;
-  color: var(--terracotta);
-  font-size: 0.9em;
-  margin-right: 0.3em;
-  font-weight: 400;
-}
-
-/* Section label en haut (numéro / catégorie) */
-.section-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-family: 'Fira Code', monospace;
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--graphite);
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
+  overflow: hidden;
 
   &::before {
     content: '';
-    display: inline-block;
-    width: 24px;
-    height: 1px;
-    background: var(--graphite);
+    position: absolute;
+    top: -20vh;
+    left: -10vw;
+    width: 60vw;
+    height: 70vh;
+    background: radial-gradient(closest-side, var(--glow), transparent 75%);
+    filter: blur(40px);
+    opacity: 0.9;
+  }
+
+  /* Trame de points fine, qui s'efface vers le bas */
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(var(--grid) 1px, transparent 1.2px);
+    background-size: 22px 22px;
+    -webkit-mask-image: linear-gradient(to bottom, black 0%, transparent 70vh);
+    mask-image: linear-gradient(to bottom, black 0%, transparent 70vh);
   }
 }
 
-/* Scrollbar éditorial */
+/* ── Halo qui suit le curseur (desktop, souris uniquement) ── */
+.spotlight {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(600px circle at var(--spot-x, 50%) var(--spot-y, 30%), var(--spot), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.6s ease;
+
+  &.is-on {
+    opacity: 1;
+  }
+
+  @media (hover: none), (prefers-reduced-motion: reduce) {
+    display: none;
+  }
+}
+
+#app {
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Scrollbar discrète ── */
 ::-webkit-scrollbar {
-  width: 12px;
+  width: 10px;
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--paper);
-  border-left: 1px solid var(--border);
+  background: var(--bg);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--ink);
-  border: 3px solid var(--paper);
-  border-radius: 0;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: var(--terracotta);
+  background: var(--line-strong);
+  border: 3px solid var(--bg);
+  border-radius: 999px;
 }
 
 @media (prefers-reduced-motion: reduce) {
