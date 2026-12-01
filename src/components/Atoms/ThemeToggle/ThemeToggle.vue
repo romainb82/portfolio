@@ -1,8 +1,8 @@
 <template>
     <button type="button" class="theme-toggle" :aria-label="theme === 'dark' ? t('ui.themeLight') : t('ui.themeDark')"
         :title="theme === 'dark' ? t('ui.themeLight') : t('ui.themeDark')" @click="toggle">
-        <Sun v-if="theme === 'dark'" />
-        <Moon v-else />
+        <Sun v-if="theme === 'dark'" class="icon" />
+        <Moon v-else class="icon" />
     </button>
 </template>
 
@@ -27,9 +27,10 @@ const { theme, toggle } = useTheme()
     justify-content: center;
     transition: color 0.25s ease, border-color 0.25s ease, background 0.25s ease, transform 0.25s var(--ease);
 
-    svg {
+    .icon {
         width: 16px;
         height: 16px;
+        animation: icon-in 0.45s var(--ease);
     }
 
     &:hover,
@@ -37,7 +38,11 @@ const { theme, toggle } = useTheme()
         color: var(--fg);
         border-color: var(--line-strong);
         background: var(--bg-hover);
-        transform: rotate(15deg);
+
+        .icon {
+            transform: rotate(20deg);
+            transition: transform 0.3s var(--ease);
+        }
     }
 }
 </style>

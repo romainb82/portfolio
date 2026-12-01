@@ -77,6 +77,11 @@ useReveal(root, '.about-statement, .principle, .section-head, .about-text > *, .
         height: 2px;
         background: var(--accent);
         margin-bottom: 8px;
+        transition: width 0.4s var(--ease);
+    }
+
+    &:hover::before {
+        width: 56px;
     }
 
     .principle-title {

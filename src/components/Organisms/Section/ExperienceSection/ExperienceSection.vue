@@ -113,7 +113,7 @@ useReveal(root, '.section-head, .exp-row, .exp-total')
             border-radius: 50%;
             background: var(--bg);
             border: 2px solid var(--fg-faint);
-            transition: border-color 0.25s ease, background 0.25s ease;
+            transition: border-color 0.25s ease, background 0.25s ease, transform 0.3s var(--ease);
         }
     }
 }
@@ -121,6 +121,10 @@ useReveal(root, '.section-head, .exp-row, .exp-total')
 .exp-row:hover .exp-dot,
 .exp-row.is-current .exp-dot {
     border-color: var(--accent);
+}
+
+.exp-row:hover .exp-dot {
+    transform: scale(1.35);
 }
 
 .exp-row.is-current .exp-dot {

@@ -262,7 +262,7 @@ onUnmounted(() => { if (clock) clearInterval(clock) })
         .nav-label {
             font-size: 12px;
             white-space: nowrap;
-            transition: transform 0.3s var(--ease);
+            transition: transform 0.3s var(--ease), letter-spacing 0.3s var(--ease);
         }
 
         &:hover,
@@ -273,6 +273,10 @@ onUnmounted(() => { if (clock) clearInterval(clock) })
             .nav-line {
                 width: 56px;
                 background: var(--fg);
+            }
+
+            .nav-label {
+                letter-spacing: 0.12em;
             }
         }
 

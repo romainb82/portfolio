@@ -77,16 +77,17 @@ const copy = async () => {
         font-family: var(--font-mono);
         font-size: clamp(16px, 2vw, 22px);
         color: var(--fg);
-        background-image: linear-gradient(var(--accent), var(--accent));
-        background-size: 100% 2px;
-        background-position: 0 100%;
+        background-image: linear-gradient(var(--accent), var(--accent)), linear-gradient(var(--line-strong), var(--line-strong));
+        background-size: 0% 2px, 100% 1px;
+        background-position: 0 100%, 0 100%;
         background-repeat: no-repeat;
         padding-bottom: 4px;
-        transition: color 0.25s ease;
+        transition: color 0.25s ease, background-size 0.5s var(--ease);
 
         &:hover,
         &:focus-visible {
             color: var(--accent-text);
+            background-size: 100% 2px, 100% 1px;
         }
     }
 
@@ -137,13 +138,17 @@ const copy = async () => {
     &:hover,
     &:focus-visible {
         transform: translateY(-2px);
-        box-shadow: var(--shadow);
+        box-shadow: 0 14px 30px -12px var(--glow), var(--shadow);
         background: var(--accent);
         color: var(--accent-ink);
 
         svg {
-            transform: translateX(3px);
+            transform: translateX(4px);
         }
+    }
+
+    &:active {
+        transform: translateY(0) scale(0.97);
     }
 }
 

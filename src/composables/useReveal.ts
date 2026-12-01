@@ -14,12 +14,14 @@ export function useReveal(root: Ref<HTMLElement | null>, selector: string) {
             const targets = root.value!.querySelectorAll(selector)
             if (!targets.length) return
             gsap.from(targets, {
-                y: 24,
+                y: 28,
                 opacity: 0,
-                duration: 0.8,
-                stagger: 0.08,
+                filter: 'blur(8px)',
+                duration: 0.9,
+                stagger: 0.09,
                 ease: 'power3.out',
-                clearProps: 'transform,opacity',
+                clearProps: 'transform,opacity,filter',
+                onStart: () => root.value?.classList.add('is-revealed'),
                 scrollTrigger: { trigger: root.value, start: 'top 80%', once: true },
             })
         }, root.value)

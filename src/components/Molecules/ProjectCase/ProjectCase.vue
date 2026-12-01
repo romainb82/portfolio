@@ -90,7 +90,7 @@ const openAt = (i: number) => { lightboxIndex.value = i; lightboxOpen.value = tr
     border-radius: 16px;
     background: var(--bg-card);
     overflow: hidden;
-    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.4s var(--ease);
 
     /* Numéro en filigrane */
     &::before {
@@ -113,6 +113,7 @@ const openAt = (i: number) => { lightboxIndex.value = i; lightboxOpen.value = tr
     &:hover {
         border-color: var(--line-strong);
         box-shadow: var(--shadow);
+        transform: translateY(-3px);
     }
 }
 
@@ -200,6 +201,23 @@ const openAt = (i: number) => { lightboxIndex.value = i; lightboxOpen.value = tr
             object-fit: cover;
             object-position: top;
             transition: transform 0.6s var(--ease);
+        }
+
+        /* Reflet qui balaie l'image une fois au survol */
+        &::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            width: 45%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.18), transparent);
+            transform: translateX(-130%) skewX(-18deg);
+            pointer-events: none;
+        }
+
+        &:hover::after {
+            animation: sheen 0.9s var(--ease);
         }
 
         .shot-label {

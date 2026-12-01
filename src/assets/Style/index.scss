@@ -84,6 +84,14 @@ body {
   transition: background 0.35s ease, color 0.35s ease;
 }
 
+/* Pendant un changement de thème, tout glisse d'une palette à l'autre */
+html.theme-transition,
+html.theme-transition *,
+html.theme-transition *::before,
+html.theme-transition *::after {
+  transition: background-color 0.45s ease, border-color 0.45s ease, color 0.45s ease, fill 0.45s ease, box-shadow 0.45s ease !important;
+}
+
 img,
 picture,
 svg {
@@ -102,6 +110,13 @@ button {
   background: none;
   border: none;
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:active,
+a[role='button']:active {
+  transform: scale(0.97);
+  transition-duration: 0.08s;
 }
 
 ul,
@@ -153,19 +168,21 @@ section[id] {
   position: relative;
   color: var(--fg);
   font-weight: 500;
-  background-image: linear-gradient(currentColor, currentColor);
-  background-size: 100% 1px;
-  background-position: 0 100%;
+  background-image: linear-gradient(currentColor, currentColor), linear-gradient(var(--line-strong), var(--line-strong));
+  background-size: 0% 1px, 100% 1px;
+  background-position: 0 100%, 0 100%;
   background-repeat: no-repeat;
-  transition: color 0.25s ease, background-size 0.25s var(--ease);
+  transition: color 0.25s ease, background-size 0.4s var(--ease);
 
   &:hover,
   &:focus-visible {
     color: var(--accent-text);
+    background-size: 100% 1px, 100% 1px;
   }
 }
 
 .link-arrow {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -173,18 +190,35 @@ section[id] {
   color: var(--fg);
   transition: color 0.25s ease;
 
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 20px;
+    bottom: -3px;
+    height: 1px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s var(--ease);
+  }
+
   svg {
     width: 14px;
     height: 14px;
-    transition: transform 0.25s var(--ease);
+    transition: transform 0.3s var(--ease);
   }
 
   &:hover,
   &:focus-visible {
     color: var(--accent-text);
 
+    &::after {
+      transform: scaleX(1);
+    }
+
     svg {
-      transform: translate(2px, -2px);
+      transform: translate(3px, -3px);
     }
   }
 }
@@ -201,7 +235,14 @@ section[id] {
   letter-spacing: 0.02em;
   color: var(--accent-text);
   background: var(--accent-soft);
+  border: 1px solid transparent;
   white-space: nowrap;
+  transition: transform 0.25s var(--ease), border-color 0.25s ease, background 0.25s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent);
+  }
 }
 
 .tags {
@@ -237,9 +278,26 @@ section[id] {
     content: '';
     flex: 1;
     height: 1px;
-    background: var(--line);
-    transform: translateY(-6px);
+    background: linear-gradient(90deg, var(--accent) 0 24px, var(--line) 24px);
+    transform: translateY(-6px) scaleX(0);
+    transform-origin: left;
+    transition: transform 1s var(--ease) 0.25s;
   }
+
+  .is-revealed &::after {
+    transform: translateY(-6px) scaleX(1);
+  }
+}
+
+/* ── Petites animations réutilisables ── */
+@keyframes icon-in {
+  from { opacity: 0; transform: rotate(-90deg) scale(0.6); }
+  to { opacity: 1; transform: rotate(0) scale(1); }
+}
+
+@keyframes sheen {
+  from { transform: translateX(-130%) skewX(-18deg); }
+  to { transform: translateX(230%) skewX(-18deg); }
 }
 
 /* ── Lien d'évitement ── */

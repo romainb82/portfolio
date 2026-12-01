@@ -16,8 +16,16 @@ function readInitial(): Theme {
 
 const theme = ref<Theme>(readInitial())
 
-watch(theme, (t) => {
-    document.documentElement.setAttribute('data-theme', t)
+let transitionTimer: ReturnType<typeof setTimeout> | null = null
+
+watch(theme, (t, previous) => {
+    const html = document.documentElement
+    if (previous) {
+        html.classList.add('theme-transition')
+        if (transitionTimer) clearTimeout(transitionTimer)
+        transitionTimer = setTimeout(() => html.classList.remove('theme-transition'), 500)
+    }
+    html.setAttribute('data-theme', t)
     try { localStorage.setItem(STORAGE_KEY, t) } catch { /* ignore */ }
 }, { immediate: true })
 
