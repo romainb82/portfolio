@@ -39,8 +39,8 @@ const focusMain = () => {
 
 <style scoped lang='scss'>
 .shell {
-    max-width: var(--container);
-    margin: 0 auto;
+    /* Pleine largeur : la grille occupe tout l'écran, seules les marges latérales restent */
+    width: 100%;
     padding: 0 var(--gutter);
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -51,8 +51,8 @@ const focusMain = () => {
     }
 
     @media (min-width: 1024px) {
-        grid-template-columns: minmax(300px, 5fr) minmax(0, 7fr);
-        gap: clamp(48px, 7vw, 120px);
+        grid-template-columns: minmax(300px, 2fr) minmax(0, 3fr);
+        gap: clamp(48px, 8vw, 160px);
     }
 }
 

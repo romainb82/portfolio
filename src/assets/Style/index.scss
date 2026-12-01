@@ -2,44 +2,46 @@
    DESIGN TOKENS — thème sombre par défaut, clair en option
    ────────────────────────────────────────────── */
 :root,
-:root[data-theme='dark'] {
-  color-scheme: dark;
-  --bg: #0F0E0C;
-  --bg-elev: #171512;
-  --bg-card: rgba(255, 250, 240, 0.025);
-  --bg-hover: rgba(255, 250, 240, 0.045);
-  --fg: #F1ECE2;
-  --fg-muted: #A8A196;
-  --fg-faint: #6F6A62;
-  --line: rgba(241, 236, 226, 0.1);
-  --line-strong: rgba(241, 236, 226, 0.24);
-  --accent: #FF6A45;
-  --accent-text: #FF8A6A;
-  --accent-ink: #1A0E09;
-  --accent-soft: rgba(255, 106, 69, 0.14);
-  --spot: rgba(255, 106, 69, 0.08);
-  --glow: rgba(255, 106, 69, 0.22);
-  --shadow: 0 24px 60px -30px rgba(0, 0, 0, 0.85);
-}
-
 :root[data-theme='light'] {
   color-scheme: light;
-  --bg: #F6F2EA;
-  --bg-elev: #FFFDF8;
-  --bg-card: rgba(255, 253, 248, 0.7);
-  --bg-hover: rgba(26, 20, 16, 0.04);
-  --fg: #1C1815;
-  --fg-muted: #635C54;
-  --fg-faint: #948C82;
-  --line: rgba(28, 24, 21, 0.1);
-  --line-strong: rgba(28, 24, 21, 0.26);
-  --accent: #E0522F;
-  --accent-text: #BE4123;
-  --accent-ink: #FFF7F2;
-  --accent-soft: rgba(224, 82, 47, 0.1);
-  --spot: rgba(224, 82, 47, 0.07);
-  --glow: rgba(224, 82, 47, 0.16);
-  --shadow: 0 24px 60px -30px rgba(28, 24, 21, 0.35);
+  --bg: #F7F8FB;
+  --bg-elev: #FFFFFF;
+  --bg-card: rgba(255, 255, 255, 0.75);
+  --bg-hover: rgba(14, 17, 24, 0.04);
+  --fg: #0E1118;
+  --fg-muted: #5B6472;
+  --fg-faint: #8E97A6;
+  --line: rgba(14, 17, 24, 0.09);
+  --line-strong: rgba(14, 17, 24, 0.24);
+  --accent: #2F5BFF;
+  --accent-text: #1F47E6;
+  --accent-ink: #FFFFFF;
+  --accent-soft: rgba(47, 91, 255, 0.1);
+  --spot: rgba(47, 91, 255, 0.07);
+  --glow: rgba(47, 91, 255, 0.16);
+  --grid: rgba(14, 17, 24, 0.09);
+  --shadow: 0 24px 60px -30px rgba(14, 17, 24, 0.35);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0A0E1A;
+  --bg-elev: #111729;
+  --bg-card: rgba(255, 255, 255, 0.03);
+  --bg-hover: rgba(230, 233, 242, 0.05);
+  --fg: #E8ECF6;
+  --fg-muted: #9AA3B8;
+  --fg-faint: #656E82;
+  --line: rgba(232, 236, 246, 0.1);
+  --line-strong: rgba(232, 236, 246, 0.24);
+  --accent: #6C8CFF;
+  --accent-text: #8FA8FF;
+  --accent-ink: #0A0E1A;
+  --accent-soft: rgba(108, 140, 255, 0.14);
+  --spot: rgba(108, 140, 255, 0.08);
+  --glow: rgba(108, 140, 255, 0.2);
+  --grid: rgba(232, 236, 246, 0.07);
+  --shadow: 0 24px 60px -30px rgba(0, 0, 0, 0.85);
 }
 
 :root {
@@ -47,8 +49,7 @@
   --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --container: 1240px;
-  --gutter: clamp(20px, 5vw, 64px);
+  --gutter: clamp(20px, 5vw, 96px);
   --section-gap: clamp(72px, 12vh, 128px);
   --radius: 10px;
   --radius-sm: 6px;
@@ -283,13 +284,15 @@ section[id] {
     opacity: 0.9;
   }
 
+  /* Trame de points fine, qui s'efface vers le bas */
   &::after {
     content: '';
     position: absolute;
     inset: 0;
-    opacity: 0.06;
-    mix-blend-mode: overlay;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-image: radial-gradient(var(--grid) 1px, transparent 1.2px);
+    background-size: 22px 22px;
+    -webkit-mask-image: linear-gradient(to bottom, black 0%, transparent 70vh);
+    mask-image: linear-gradient(to bottom, black 0%, transparent 70vh);
   }
 }
 

@@ -176,10 +176,10 @@ onUnmounted(() => {
     inset: 0;
     z-index: 2000;
     /* Toujours sombre, quel que soit le thème : on fixe les tokens localement */
-    --bg: #0B0D10;
-    --fg: #E8E6E0;
-    --line: rgba(232, 230, 224, 0.14);
-    background: rgba(11, 13, 16, 0.94);
+    --bg: #0A0E1A;
+    --fg: #E8ECF6;
+    --line: rgba(232, 236, 246, 0.14);
+    background: rgba(10, 14, 26, 0.94);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     color: var(--fg);

@@ -11,7 +11,7 @@ function readInitial(): Theme {
         const saved = localStorage.getItem(STORAGE_KEY)
         if (saved === 'light' || saved === 'dark') return saved
     } catch { /* stockage indisponible */ }
-    return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
+    return 'light'
 }
 
 const theme = ref<Theme>(readInitial())
